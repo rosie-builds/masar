@@ -28,7 +28,7 @@ HTML + CSS ثابت (من غير build) — ده سورس التصميم الم�
 
 ### الملفات
 
-- `index.html` — الصفحة الرئيسية + شاشات الموقع (موبايل 390×844) — الشاشات: home · results · details
+- `index.html` — شِل عرض المتجر (فون ٣٩٠×٨٤٤) · `mobile.html` — الصفحة الرئيسية + شاشات الموقع (موبايل 390×844) — الشاشات: home · results · details
 - `booking.html` — شاشات الحجز والدفع (موبايل 390×844) — الشاشات: seat · checkout · hotels · packages
 - `site-desktop.html` — نسخة الديسكتوب (1440×900) — الشاشات: dhome · dresults
 - `admin.html` — لوحة التحكم (1440×900) — الشاشات: admin · orders · prod · trash · season
@@ -39,8 +39,8 @@ HTML + CSS ثابت (من غير build) — ده سورس التصميم الم�
 
 ### التشغيل
 
-افتح `index.html` في المتصفح مباشرة. كل ملف فيه أكتر من شاشة؛ الشاشة اللي تظهر بتتحدد بالـhash، مثال:
-`index.html#home` · `admin.html#orders` · `admin.html#season`
+افتح `mobile.html` في المتصفح مباشرة. كل ملف فيه أكتر من شاشة؛ الشاشة اللي تظهر بتتحدد بالـhash، مثال:
+`mobile.html#home` · `admin.html#orders` · `admin.html#season`
 
 ### الحقوق
 
