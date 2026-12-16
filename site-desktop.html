@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="stylesheet" href="base.css">
+<style>
+body{background:#E9EDF4}
+.scr{width:1440px;height:900px;background:var(--bg)}
+.nav{height:74px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 60px;border-bottom:1px solid var(--line);flex:0 0 auto}
+.nav .links{display:flex;gap:30px;font-size:13.5px;font-weight:500;color:#3B4460}
+.nav .links .a{color:var(--blue);font-weight:600;position:relative}
+.nav .links .a:after{content:"";position:absolute;right:0;left:0;bottom:-26px;height:3px;background:var(--blue);border-radius:3px}
+.navr{display:flex;align-items:center;gap:14px}
+.pillbtn{height:44px;padding:0 20px;border-radius:14px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+.pillbtn.solid{background:var(--blue);color:#fff;box-shadow:0 10px 22px rgba(18,80,240,.25)}
+.pillbtn.line{border:1.4px solid var(--line);color:var(--navy)}
+.hero{position:relative;height:300px;flex:0 0 auto;background:linear-gradient(90deg,rgba(7,26,56,.12) 0%,rgba(7,26,56,.62) 48%,rgba(7,26,56,.9) 100%),url(assets/takeoff1.jpg) center 40%/cover;display:flex;align-items:flex-start;padding:30px 60px 0;color:#fff}
+.hero .in{max-width:560px}
+.hero h1{font-size:44px;line-height:1.25;margin:14px 0 10px;font-weight:700}
+.hero h1 span{color:#8FC3FF}
+.hero p{font-size:14.5px;color:#C8D6EC;margin:0;line-height:1.7}
+.srch{position:relative;z-index:6;margin:-50px 60px 0;background:#fff;border-radius:22px;box-shadow:0 24px 50px rgba(11,26,58,.14);padding:16px 18px;display:flex;gap:12px;align-items:flex-end}
+.srch .seg{width:250px;height:52px}
+.srch .seg .s{height:44px;font-size:12.5px}
+.srch .f{flex:1;height:64px;border:1.4px solid var(--line);border-radius:15px;padding:0 15px;display:flex;align-items:center;gap:10px;background:#FCFDFF}
+.srch .f .lab{font-size:10px;color:#95A0B8;font-weight:500}
+.srch .f .val{font-size:14px;font-weight:600;margin-top:3px}
+.srch .go{height:64px;padding:0 30px;border-radius:15px;background:linear-gradient(180deg,var(--blue2),var(--blue));color:#fff;display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:600;box-shadow:0 12px 24px rgba(18,80,240,.28)}
+.wrap{padding:12px 60px 0}
+.stats{display:flex;gap:16px;margin-top:14px}
+.stat{flex:1;background:#fff;border-radius:16px;padding:6px 14px;display:flex;align-items:center;gap:12px;box-shadow:0 6px 18px rgba(11,26,58,.05)}
+.stat .n{font-size:17px;font-weight:700}
+.stat .t{font-size:11.5px;color:var(--muted)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:10px}
+.dest{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 10px 24px rgba(11,26,58,.08)}
+.dest .im{height:82px;background-size:cover;background-position:center;position:relative}
+.dest .im .tag{position:absolute;top:10px;inset-inline-start:10px;background:rgba(7,26,56,.78);color:#fff;font-size:10.5px;font-weight:600;padding:4px 9px;border-radius:8px}
+.dest .bd{padding:11px 14px 14px;display:flex;align-items:center;justify-content:space-between}
+.sect{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.sect .h2{font-size:19px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:10px}
+.hc{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 10px 24px rgba(11,26,58,.07);display:flex}
+.hc .im{width:120px;background-size:cover;background-position:center;flex:0 0 auto}
+.hc .bd{padding:9px 12px;flex:1}
+/* results page */
+.rwrap{display:flex;gap:22px;padding:22px 60px 0;flex:1;overflow:hidden}
+.side{width:290px;flex:0 0 auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 10px 24px rgba(11,26,58,.06);height:fit-content}
+.side h4{font-size:13px;margin:0 0 10px}
+.side .grp{padding:14px 0;border-bottom:1px solid #F0F3F9}
+.side .grp:last-child{border-bottom:0}
+.opt{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#4B5570;padding:6px 0}
+.box{width:17px;height:17px;border-radius:6px;border:1.6px solid #D3DAE8}
+.box.on{background:var(--blue);border-color:var(--blue);display:grid;place-items:center}
+.slider{height:5px;border-radius:4px;background:#E7EBF3;position:relative;margin:14px 4px}
+.slider .fill{position:absolute;right:0;width:62%;height:100%;background:var(--blue);border-radius:4px}
+.slider .kn{position:absolute;top:-6px;right:60%;width:17px;height:17px;border-radius:50%;background:#fff;border:3px solid var(--blue)}
+.frow{background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 8px 22px rgba(11,26,58,.06);margin-bottom:12px;display:flex;align-items:center;gap:18px}
+.frow .times{display:flex;align-items:center;gap:16px;flex:1}
+.tm{width:88px}
+.tm .t{font-size:21px;font-weight:700;}
+.tm .s{font-size:10.5px;color:var(--muted);margin-top:2px}
+.line{flex:1;min-width:120px;text-align:center}
+.line .dur{font-size:10.5px;color:var(--muted);margin-bottom:6px}
+.pricecol{width:150px;text-align:left;border-inline-start:1px dashed #E1E7F2;padding-inline-start:18px}
+.fab{left:8px !important;bottom:24px !important;inset-inline-start:auto}
+</style></head>
+<body>
+
+<!-- ============ D1. DESKTOP HOME ============ -->
+<section class="scr" id="dhome">
+  <div class="nav">
+    <div class="row gap12">
+      <div class="logo" style="font-size:20px"><span class="mark" style="width:36px;height:36px"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.7V22L12 21l4.5 1.5v-1.3L14 19v-5.5L21 16z"/></svg></span>مسار</div>
+      <div class="links" style="margin-inline-start:26px"><span class="a">الرحلات</span><span>الفنادق</span><span>الرحلات الكاملة</span><span>العروض</span><span style="color:#1250F0;font-weight:600">✦ مساعد مسار</span><span>رحلاتي</span></div>
+    </div>
+    <div class="navr">
+      <div class="row gap8" style="font-size:12.5px;color:#5A6480"><span style="font-weight:600">العربية</span><span style="opacity:.4">|</span><span>EGP ج.م</span></div>
+      <div class="pillbtn line"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20a7.2 7.2 0 0114.4 0"/></svg>تسجيل الدخول</div>
+      <div class="pillbtn solid">حسابي</div>
+    </div>
+  </div>
+
+  <div class="hero">
+    <div class="in">
+      <div style="display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 13px;border-radius:9px;background:rgba(255,255,255,.16);font-size:11px;font-weight:600;white-space:nowrap">✦ خصم 35% على رحلات الخليج · ينتهي بعد 3 أيام</div>
+      <h1>احجز رحلتك وفندقك<br>من مكان <span>واحد</span></h1>
+      <p>أرخص الأسعار من 480 شركة طيران، مقارنة فورية، وإلغاء مجاني على معظم الرحلات.</p>
+    </div>
+  </div>
+
+  <div class="srch">
+    <div class="seg"><div class="s on">الرحلات</div><div class="s">الفنادق</div><div class="s">رحلات كاملة</div></div>
+    <div class="f"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#1250F0" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><div><div class="lab">من</div><div class="val">القاهرة (CAI)</div></div></div>
+    <div class="f"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#00A97A" stroke-width="2"><path d="M12 21s-7-5.5-7-11a7 7 0 1114 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><div><div class="lab">إلى</div><div class="val">دبي (DXB)</div></div></div>
+    <div class="f"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B7691" stroke-width="1.9"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><div><div class="lab">التاريخ</div><div class="val">12 – 19 مارس</div></div></div>
+    <div class="f"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6B7691" stroke-width="1.9"><circle cx="12" cy="8" r="3.4"/><path d="M4.5 20a7.5 7.5 0 0115 0"/></svg><div><div class="lab">المسافرون والدرجة</div><div class="val">2 بالغين · اقتصادي</div></div></div>
+    <div class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>ابحث</div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><div style="width:38px;height:38px;border-radius:12px;background:#EAF0FF;display:grid;place-items:center;color:var(--blue)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.7V22L12 21l4.5 1.5v-1.3L14 19v-5.5L21 16z"/></svg></div><div><div class="n">480+ شركة طيران</div><div class="t">مقارنة أسعار في ثانية</div></div></div>
+      <div class="stat"><div style="width:38px;height:38px;border-radius:12px;background:#E7F9F1;display:grid;place-items:center;color:#00875F"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12.5l5 5L20 6.5"/></svg></div><div><div class="n">إلغاء مجاني</div><div class="t">على معظم الدرجات المرنة</div></div></div>
+      <div class="stat"><div style="width:38px;height:38px;border-radius:12px;background:#FFF3E0;display:grid;place-items:center;color:#B26B00"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.3 1.1 6-5.3-3-5.3 3 1.1-6L3.3 9.4l6.1-.8L12 3z"/></svg></div><div><div class="n">4.9 من 5</div><div class="t">تقييم 38 ألف مسافر</div></div></div>
+      <div class="stat"><div style="width:38px;height:38px;border-radius:12px;background:#F3EAFE;display:grid;place-items:center;color:#6B1E7A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l2 6 3-14 2 8h7"/></svg></div><div><div class="n">دفع محلي</div><div class="t">فودافون كاش · إنستاباي · فوري</div></div></div>
+    </div>
+
+    <div class="sect"><div class="h2">وجهات رخيصة من القاهرة</div><div style="font-size:12.5px;color:var(--blue);font-weight:600">كل الوجهات</div></div>
+    <div class="grid4">
+      <div class="dest"><div class="im" style="background-image:url(assets/dubai1.jpg)"><span class="tag">الأكثر طلباً</span></div><div class="bd"><div><div class="b" style="font-size:13.5px">دبي</div><div class="xs mut">ذهاب وعودة · 4س 25د</div></div><div class="price" style="font-size:15px">6,450<span class="cur">ج.م</span></div></div></div>
+      <div class="dest"><div class="im" style="background-image:url(assets/istanbul1.jpg)"></div><div class="bd"><div><div class="b" style="font-size:13.5px">إسطنبول</div><div class="xs mut">ذهاب وعودة · 3س 05د</div></div><div class="price" style="font-size:15px">7,120<span class="cur">ج.م</span></div></div></div>
+      <div class="dest"><div class="im" style="background-image:url(assets/resort1.jpg)"></div><div class="bd"><div><div class="b" style="font-size:13.5px">شرم الشيخ</div><div class="xs mut">ذهاب وعودة · 1س 10د</div></div><div class="price" style="font-size:15px">2,890<span class="cur">ج.م</span></div></div></div>
+      <div class="dest"><div class="im" style="background-image:url(assets/gouna1.jpg)"></div><div class="bd"><div><div class="b" style="font-size:13.5px">الغردقة</div><div class="xs mut">ذهاب وعودة · 1س 05د</div></div><div class="price" style="font-size:15px">2,450<span class="cur">ج.م</span></div></div></div>
+    </div>
+
+    <div class="sect"><div class="h2">فنادق مختارة في دبي</div><div style="font-size:12.5px;color:var(--blue);font-weight:600">كل الفنادق</div></div>
+    <div class="grid3">
+      <div class="hc"><div class="im" style="background-image:url(assets/hotel1.jpg)"></div><div class="bd"><div class="row between"><div class="b" style="font-size:13px">فندق مارينا باي</div><span class="pill g">9.2</span></div><div class="xs mut" style="margin-top:3px">مرسى دبي · إفطار ومسبح</div><div class="row between" style="margin-top:10px;align-items:flex-end"><span class="xs mut">الليلة من</span><span class="price" style="font-size:14px">3,200<span class="cur">ج.م</span></span></div></div></div>
+      <div class="hc"><div class="im" style="background-image:url(assets/resort2.jpg)"></div><div class="bd"><div class="row between"><div class="b" style="font-size:13px">منتجع بالم جميرا</div><span class="pill g">8.9</span></div><div class="xs mut" style="margin-top:3px">نخلة جميرا · شاطئ خاص</div><div class="row between" style="margin-top:10px;align-items:flex-end"><span class="xs mut">الليلة من</span><span class="price" style="font-size:14px">5,750<span class="cur">ج.م</span></span></div></div></div>
+      <div class="hc"><div class="im" style="background-image:url(assets/villa2.jpg)"></div><div class="bd"><div class="row between"><div class="b" style="font-size:13px">فيلا النخيل</div><span class="pill g">9.5</span></div><div class="xs mut" style="margin-top:3px">دبي هيلز · مسبح خاص</div><div class="row between" style="margin-top:10px;align-items:flex-end"><span class="xs mut">الليلة من</span><span class="price" style="font-size:14px">9,400<span class="cur">ج.م</span></span></div></div></div>
+    </div>
+  </div>
+  <div class="fab" style="bottom:26px;width:56px;height:56px"><svg width="29" height="29" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 4.99L2 22l5.2-1.36a9.9 9.9 0 004.84 1.26h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.8 14.1c-.24.68-1.4 1.3-1.94 1.35-.5.05-.97.24-3.3-.7-2.8-1.13-4.56-3.98-4.7-4.16-.14-.19-1.12-1.5-1.12-2.86 0-1.36.71-2.03.96-2.3.25-.28.54-.35.72-.35.18 0 .36 0 .52.01.17.01.4-.06.62.48.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.28.72 1.18 1.54 1.91 1.06.94 1.95 1.23 2.23 1.37.28.14.44.12.6-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.33.07.12.07.7-.17 1.38z"/></svg></div>
+</section>
+
+<!-- ============ D2. DESKTOP RESULTS ============ -->
+<section class="scr" id="dresults">
+  <div class="nav">
+    <div class="row gap12">
+      <div class="logo" style="font-size:20px"><span class="mark" style="width:36px;height:36px"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.7V22L12 21l4.5 1.5v-1.3L14 19v-5.5L21 16z"/></svg></span>مسار</div>
+      <div class="links" style="margin-inline-start:26px"><span class="a">الرحلات</span><span>الفنادق</span><span>الرحلات الكاملة</span><span>العروض</span><span style="color:#1250F0;font-weight:600">✦ مساعد مسار</span><span>رحلاتي</span></div>
+    </div>
+    <div class="navr"><div class="row gap8" style="font-size:12.5px;color:#5A6480"><span style="font-weight:600">العربية</span><span style="opacity:.4">|</span><span>EGP ج.م</span></div><div class="pillbtn solid">حسابي</div></div>
+  </div>
+
+  <div style="background:#fff;border-bottom:1px solid var(--line);padding:14px 60px;display:flex;align-items:center;justify-content:space-between;flex:0 0 auto">
+    <div class="row gap12">
+      <div class="iconbtn" style="width:42px;height:42px"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></div>
+      <div><div class="b" style="font-size:15px">القاهرة (CAI) → دبي (DXB)</div><div class="xs mut">الخميس 12 مارس · العودة 19 مارس · 2 مسافرين · اقتصادي</div></div>
+      <div class="pillbtn line" style="height:38px;font-size:12px">تعديل البحث</div>
+    </div>
+    <div class="row gap8"><span class="chip act">الأرخص</span><span class="chip">الأسرع</span><span class="chip">بدون توقف</span><span class="chip">صباحاً</span></div>
+  </div>
+
+  <div style="padding:12px 60px 0">
+    <div style="background:#fff;border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(11,26,58,.05)">
+      <div style="font-size:12px;font-weight:600;color:#3B4460;white-space:nowrap">تقويم الأسعار · مارس</div>
+      <div style="display:flex;gap:7px;flex:1">
+        <div style="flex:1;text-align:center;padding:6px 0;border-radius:11px;background:#F5F7FB"><div style="font-size:9.5px;color:#95A0B8">الأربعاء</div><div style="font-size:11.5px;font-weight:600">11</div><div style="font-size:10px;color:#6B7691">6,720</div></div>
+        <div style="flex:1;text-align:center;padding:6px 0;border-radius:11px;background:#EAF0FF;border:1.4px solid var(--blue)"><div style="font-size:9.5px;color:var(--blue)">الخميس</div><div style="font-size:11.5px;font-weight:700;color:var(--blue)">12</div><div style="font-size:10px;font-weight:600;color:var(--blue)">6,450</div></div>
+        <div style="flex:1;text-align:center;padding:6px 0;border-radius:11px;background:#F5F7FB"><div style="font-size:9.5px;color:#95A0B8">الجمعة</div><div style="font-size:11.5px;font-weight:600">13</div><div style="font-size:10px;color:#6B7691">6,980</div></div>
+        <div style="flex:1;text-align:center;padding:6px 0;border-radius:11px;background:#F5F7FB"><div style="font-size:9.5px;color:#95A0B8">السبت</div><div style="font-size:11.5px;font-weight:600">14</div><div style="font-size:10px;color:#6B7691">7,240</div></div>
+        <div style="flex:1;text-align:center;padding:6px 0;border-radius:11px;background:#F5F7FB"><div style="font-size:9.5px;color:#95A0B8">الأحد</div><div style="font-size:11.5px;font-weight:600">15</div><div style="font-size:10px;color:#6B7691">8,100</div></div>
+        <div style="flex:1;text-align:center;padding:6px 0;border-radius:11px;background:#F5F7FB"><div style="font-size:9.5px;color:#95A0B8">الاثنين</div><div style="font-size:11.5px;font-weight:600">16</div><div style="font-size:10px;color:#6B7691">7,640</div></div>
+        <div style="flex:1;text-align:center;padding:6px 0;border-radius:11px;background:#F5F7FB"><div style="font-size:9.5px;color:#95A0B8">الثلاثاء</div><div style="font-size:11.5px;font-weight:600">17</div><div style="font-size:10px;color:#6B7691">7,120</div></div>
+      </div>
+      <div style="font-size:11px;color:var(--blue);font-weight:600;white-space:nowrap">أرخص يوم</div>
+    </div>
+  </div>
+  <div class="rwrap">
+    <div class="side">
+      <div class="row between"><h4 style="margin:0">الفلاتر</h4><span class="xs" style="color:var(--blue);font-weight:600">مسح الكل</span></div>
+      <div class="grp"><div class="row between" style="margin-bottom:8px"><h4 style="margin:0;font-size:12.5px">السعر</h4><span class="xs mut">حتى 12,000 ج.م</span></div><div class="slider"><div class="fill"></div><div class="kn"></div></div></div>
+      <div class="grp"><h4 style="font-size:12.5px">عدد التوقفات</h4><div class="opt"><span>بدون توقف · 24</span><span class="box on"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6"><path d="M4 12.5l5 5L20 6.5"/></svg></span></div><div class="opt"><span>توقف واحد · 9</span><span class="box"></span></div><div class="opt"><span>توقفان وأكثر · 3</span><span class="box"></span></div></div>
+      <div class="grp"><h4 style="font-size:12.5px">شركات الطيران</h4><div class="opt"><span>مصر للطيران</span><span class="box on"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6"><path d="M4 12.5l5 5L20 6.5"/></svg></span></div><div class="opt"><span>طيران الإمارات</span><span class="box on"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.6"><path d="M4 12.5l5 5L20 6.5"/></svg></span></div><div class="opt"><span>القطرية</span><span class="box"></span></div><div class="opt"><span>الاتحاد</span><span class="box"></span></div></div>
+      <div class="grp"><h4 style="font-size:12.5px">وقت الإقلاع</h4><div class="row gap8" style="margin-top:4px"><span class="chip" style="height:30px;font-size:11px">صباحاً</span><span class="chip act" style="height:30px;font-size:11px">بعد الظهر</span><span class="chip" style="height:30px;font-size:11px">ليلاً</span></div></div>
+    </div>
+
+    <div style="flex:1;overflow:hidden">
+      <div class="row between" style="margin-bottom:10px"><div class="xs mut">36 رحلة متاحة · الأسعار شاملة الضرائب والرسوم</div><div class="xs b" style="color:var(--navy)">ترتيب: الأفضل <span style="color:#95A0B8">▾</span></div></div>
+
+      <div class="frow">
+        <div class="row gap10" style="width:190px"><div class="airline" style="background:#0E3B8C">MS</div><div><div class="b" style="font-size:12.5px">مصر للطيران</div><div class="xs mut">MS 701 · A320</div></div></div>
+        <div class="times">
+          <div class="tm"><div class="t">08:15</div><div class="s">CAI · القاهرة</div></div>
+          <div class="line"><div class="dur">4س 25د · مباشرة</div><div class="dotline"><span class="ln"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="#9AA6BF"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.7V22L12 21l4.5 1.5v-1.3L14 19v-5.5L21 16z"/></svg><span class="ln"></span></div><div class="dur" style="margin-top:6px"><span class="pill g" style="height:18px;font-size:9.5px">مباشرة</span></div></div>
+          <div class="tm" style="text-align:left"><div class="t">13:40</div><div class="s">DXB · دبي</div></div>
+        </div>
+        <div class="pricecol"><div class="price" style="font-size:19px">6,450<span class="cur">ج.م</span></div><div class="xs mut" style="margin:2px 0 8px">للرحلة كاملة</div><div style="height:36px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600">اختيار</div></div>
+      </div>
+
+      <div class="frow">
+        <div class="row gap10" style="width:190px"><div class="airline" style="background:#B31E30">EK</div><div><div class="b" style="font-size:12.5px">طيران الإمارات</div><div class="xs mut">EK 924 · بوينج 777</div></div></div>
+        <div class="times">
+          <div class="tm"><div class="t">11:05</div><div class="s">CAI · القاهرة</div></div>
+          <div class="line"><div class="dur">4س 05د · مباشرة</div><div class="dotline"><span class="ln"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="#9AA6BF"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.7V22L12 21l4.5 1.5v-1.3L14 19v-5.5L21 16z"/></svg><span class="ln"></span></div><div class="dur" style="margin-top:6px"><span class="pill g" style="height:18px;font-size:9.5px">مباشرة</span></div></div>
+          <div class="tm" style="text-align:left"><div class="t">16:10</div><div class="s">DXB · دبي</div></div>
+        </div>
+        <div class="pricecol"><div class="price" style="font-size:19px">7,980<span class="cur">ج.م</span></div><div class="xs mut" style="margin:2px 0 8px">للرحلة كاملة</div><div style="height:36px;border-radius:12px;background:#fff;border:1.5px solid var(--line);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600">اختيار</div></div>
+      </div>
+
+      <div class="frow">
+        <div class="row gap10" style="width:190px"><div class="airline" style="background:#6B1E7A">QR</div><div><div class="b" style="font-size:12.5px">القطرية</div><div class="xs mut">QR 1306 · A350</div></div></div>
+        <div class="times">
+          <div class="tm"><div class="t">07:40</div><div class="s">CAI · القاهرة</div></div>
+          <div class="line"><div class="dur">7س 10د · توقف في الدوحة</div><div class="dotline"><span class="ln"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="#9AA6BF"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.7V22L12 21l4.5 1.5v-1.3L14 19v-5.5L21 16z"/></svg><span class="ln"></span></div><div class="dur" style="margin-top:6px"><span class="pill o" style="height:18px;font-size:9.5px">توقف واحد</span></div></div>
+          <div class="tm" style="text-align:left"><div class="t">14:50</div><div class="s">DXB · دبي</div></div>
+        </div>
+        <div class="pricecol"><div class="price" style="font-size:19px">5,390<span class="cur">ج.م</span></div><div class="xs mut" style="margin:2px 0 8px">للرحلة كاملة</div><div style="height:36px;border-radius:12px;background:#fff;border:1.5px solid var(--line);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600">اختيار</div></div>
+      </div>
+
+      <div class="frow">
+        <div class="row gap10" style="width:190px"><div class="airline" style="background:#0B7A5A">EY</div><div><div class="b" style="font-size:12.5px">الاتحاد</div><div class="xs mut">EY 654 · A321</div></div></div>
+        <div class="times">
+          <div class="tm"><div class="t">18:20</div><div class="s">CAI · القاهرة</div></div>
+          <div class="line"><div class="dur">6س 40د · توقف في أبوظبي</div><div class="dotline"><span class="ln"></span><svg width="13" height="13" viewBox="0 0 24 24" fill="#9AA6BF"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V19l-2.5 1.7V22L12 21l4.5 1.5v-1.3L14 19v-5.5L21 16z"/></svg><span class="ln"></span></div><div class="dur" style="margin-top:6px"><span class="pill o" style="height:18px;font-size:9.5px">توقف واحد</span></div></div>
+          <div class="tm" style="text-align:left"><div class="t">01:00</div><div class="s">DXB · دبي</div></div>
+        </div>
+        <div class="pricecol"><div class="price" style="font-size:19px">5,850<span class="cur">ج.م</span></div><div class="xs mut" style="margin:2px 0 8px">للرحلة كاملة</div><div style="height:36px;border-radius:12px;background:#fff;border:1.5px solid var(--line);color:var(--navy);display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600">اختيار</div></div>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:14px">
+        <div style="height:44px;padding:0 26px;border-radius:14px;border:1.5px solid var(--line);background:#fff;display:flex;align-items:center;font-size:12.5px;font-weight:600;color:var(--navy)">عرض 32 رحلة أخرى</div>
+      </div>
+    </div>
+  </div>
+  <div class="fab" style="bottom:26px;width:56px;height:56px"><svg width="29" height="29" viewBox="0 0 24 24" fill="#fff"><path d="M12.04 2c-5.5 0-9.96 4.46-9.96 9.96 0 1.76.46 3.48 1.34 4.99L2 22l5.2-1.36a9.9 9.9 0 004.84 1.26h.01c5.5 0 9.96-4.46 9.96-9.96S17.54 2 12.04 2zm5.8 14.1c-.24.68-1.4 1.3-1.94 1.35-.5.05-.97.24-3.3-.7-2.8-1.13-4.56-3.98-4.7-4.16-.14-.19-1.12-1.5-1.12-2.86 0-1.36.71-2.03.96-2.3.25-.28.54-.35.72-.35.18 0 .36 0 .52.01.17.01.4-.06.62.48.23.55.78 1.9.85 2.04.07.14.11.3.02.48-.09.19-.14.3-.28.47-.14.16-.29.36-.42.48-.14.14-.28.29-.12.56.16.28.72 1.18 1.54 1.91 1.06.94 1.95 1.23 2.23 1.37.28.14.44.12.6-.07.16-.19.7-.81.88-1.09.19-.28.37-.23.63-.14.25.09 1.6.76 1.88.9.28.14.46.21.53.33.07.12.07.7-.17 1.38z"/></svg></div>
+</section>
+
+<script>
+var id = location.hash.slice(1);
+var all = document.querySelectorAll('.scr');
+all.forEach(function(s){ if(s.id === id) s.classList.add('on'); });
+if(!document.querySelector('.scr.on')) all[0].classList.add('on');
+</script>
+</body></html>
